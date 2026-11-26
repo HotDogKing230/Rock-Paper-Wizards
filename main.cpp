@@ -7,6 +7,8 @@
 #include <time.h>
 #include <unistd.h>
 
+uint8_t activeCard = 1;
+static constexpr uint8_t MAX_CARDS = 5;
 
 static constexpr uint8_t MAX_HEALTH = 10;
 uint8_t currentHealth = 9;
@@ -27,6 +29,13 @@ enum class cardTypes : uint8_t
     Reduction, //Reduces effects of played spells
     Leaping //Moves to different board state
 };
+enum class direction : std::string 
+{
+    Right,
+    Left,
+    None
+};
+    
 
 class Card {
   private: 
@@ -51,12 +60,40 @@ class Card {
 
     void cast() {
       if (currentMana <= 0) {
-      return 0;
+        return 0;
       }
       else {
-        currentMana -= cost
+        currentMana -= cost;
+        return currentMana
       }
-
     }
-
 }
+
+static void moveActiveCard(std::string directionMove) {
+  if (directionMove == "Right") 
+  {
+    if (activeCard == 5) 
+    {
+      activeCard = 1
+    }
+    else {
+      activeCard += 1
+    }
+  }
+    
+  else if (directionMove == "Left") {
+    if (activeCard == 1) 
+    {
+      activeCard = MAX_CARDS
+    }
+    else {
+      activeCard -= 1
+    }
+  }
+}
+
+
+
+
+
+
