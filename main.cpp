@@ -48,7 +48,17 @@ class Card {
     bool onBoard;
 
   public:
-    Card(n, t, kW, c, dmg, lf, on) : name(n), type(t), keyWord(kW), cost(c), damage(dmg), life(lf), onBoard(on)
+    Card(std::string n, cardTypes t, std::string kW,
+     int c, int dmg, int lf, bool on)
+    : name(n),
+      type(t),
+      keyWord(kW),
+      cost(c),
+      damage(dmg),
+      life(lf),
+      onBoard(on)
+      {
+      }
     
     std::string getName() const {return(name); }
     cardTypes getType() const {return(type); }
@@ -56,15 +66,15 @@ class Card {
     int getCost() const {return(cost); }
     int getDamage() const {return(damage); }
     int getLife() const {return(life); }
-    bool isOnBoard() const
+    bool isOnBoard() const {return(onBoard); }
 
-    void cast() {
-      if (currentMana <= 0) {
+    int cast() {
+      if (currentMana <= c) {
         return 0;
       }
       else {
         currentMana -= cost;
-        return currentMana
+        return currentMana;
       }
     }
 }
