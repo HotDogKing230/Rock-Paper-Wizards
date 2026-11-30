@@ -72,22 +72,22 @@ class Card {
 static void moveActiveCard(std::string directionMove) {
   if (directionMove == "Right") 
   {
-    if (activeCard == 5) 
+    if (activeCard > MAX_CARDS) 
     {
-      activeCard = 1
+      activeCard = 1;
     }
     else {
-      activeCard += 1
+      activeCard += 1;
     }
   }
     
   else if (directionMove == "Left") {
     if (activeCard == 1) 
     {
-      activeCard = MAX_CARDS
+      activeCard = MAX_CARDS;
     }
     else {
-      activeCard -= 1
+      activeCard -= 1;
     }
   }
 }
