@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "pm_app_api.h"
 
+#include <string>
 #include <stdint.h>
 #include <string.h>
 #include <time.h>
@@ -29,7 +30,7 @@ enum class cardTypes : uint8_t
     Reduction, //Reduces effects of played spells
     Leaping //Moves to different board state
 };
-enum class direction : std::string 
+enum class direction : uint8_t
 {
     Right,
     Left,
@@ -69,20 +70,20 @@ class Card {
     bool isOnBoard() const {return(onBoard); }
 
     int cast() {
-      if (currentMana <= c) {
+      if (currentMana < cost) {
         return 0;
       }
       else {
         currentMana -= cost;
-        return currentMana;
+        return 1;
       }
     }
-}
+};
 
 static void moveActiveCard(std::string directionMove) {
   if (directionMove == "Right") 
   {
-    if (activeCard > MAX_CARDS) 
+    if (activeCard >= MAX_CARDS) 
     {
       activeCard = 1;
     }
@@ -103,6 +104,39 @@ static void moveActiveCard(std::string directionMove) {
 }
 
 
+
+
+// Card class
+class Card {
+    
+};
+
+// Graphics functions
+void drawHUD() {
+}
+
+void drawOpponent() {
+}
+
+void drawBattlefield() {
+}
+
+void drawHand() {
+}
+
+void drawGame() {
+    drawHUD();
+    drawOpponent();
+    drawBattlefield();
+    drawHand();
+}
+
+
+
+
+// Main
+int main() {
+}
 
 
 
